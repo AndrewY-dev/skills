@@ -1,0 +1,3 @@
+interface:
+  display_name: "Skill Distiller"
+  short_description: "Distill docs or chats into an installable skill"

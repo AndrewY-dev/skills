@@ -1,0 +1,41 @@
+{
+  "skill": "<slug>",
+  "version": "0.1.0",
+  "test_cases": [
+    {
+      "id": "should-trigger-01",
+      "type": "should_trigger",
+      "prompt": "<用户真的会这样说>",
+      "expected_behavior": "<调用后第一步应当做什么>",
+      "notes": "正面场景"
+    },
+    {
+      "id": "should-trigger-02",
+      "type": "should_trigger",
+      "prompt": "<换一个说法、换一个领域>",
+      "expected_behavior": "<…>",
+      "notes": "正面场景：语言信号不同"
+    },
+    {
+      "id": "should-not-trigger-01",
+      "type": "should_not_trigger",
+      "prompt": "<看起来相关但不需要这个能力>",
+      "expected_behavior": "不调用",
+      "notes": "诱饵：无关场景"
+    },
+    {
+      "id": "neighbor-01",
+      "type": "should_not_trigger",
+      "prompt": "<应当由同批另一个能力处理>",
+      "expected_behavior": "应由 <slug> 处理，不是本能力",
+      "notes": "近邻：跨能力误触发"
+    },
+    {
+      "id": "edge-01",
+      "type": "edge_case",
+      "prompt": "<字面命中但情境不该用>",
+      "expected_behavior": "<按边界判断，给出理由>",
+      "notes": "边界"
+    }
+  ]
+}

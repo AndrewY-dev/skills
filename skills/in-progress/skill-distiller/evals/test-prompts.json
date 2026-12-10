@@ -1,0 +1,48 @@
+{
+  "skill": "skill-distiller",
+  "version": "0.1.0",
+  "test_cases": [
+    {
+      "id": "should-trigger-01",
+      "type": "should_trigger",
+      "prompt": "把 D:\\notes\\pricing-playbook.md 做成 skill",
+      "expected_behavior": "进入取料：先产出 SOURCE.md（来源、结构索引、锚点、缺口），再写 OVERVIEW.md 并在骨架处停下来确认",
+      "notes": "正面：文本文档来源"
+    },
+    {
+      "id": "should-trigger-02",
+      "type": "should_trigger",
+      "prompt": "https://example.com/docs/getting-started 这个文档站，做个 skill 出来",
+      "expected_behavior": "先取目录页把子页列全，逐页 web_fetch 并落盘到 pages/，每页记 URL 与抓取日期",
+      "notes": "正面：网页来源，多页站点"
+    },
+    {
+      "id": "should-trigger-03",
+      "type": "should_trigger",
+      "prompt": "把刚才这轮排查做成 skill，下次遇到同类问题能复用",
+      "expected_behavior": "直接用上下文取料，用户验收过的步骤写成流程候选，用户纠正的地方进反例池，锚点用原话片段",
+      "notes": "正面：会话历史来源"
+    },
+    {
+      "id": "should-not-trigger-01",
+      "type": "should_not_trigger",
+      "prompt": "帮我总结一下这篇文章讲了什么，300 字",
+      "expected_behavior": "不调用，直接总结；这是摘要需求不是能力",
+      "notes": "诱饵：摘要"
+    },
+    {
+      "id": "neighbor-01",
+      "type": "should_not_trigger",
+      "prompt": "读完这篇论文帮我整理成笔记，标好页码和图号",
+      "expected_behavior": "应由 paper-reading 处理，不是本 skill",
+      "notes": "近邻：成品笔记 vs 可执行能力"
+    },
+    {
+      "id": "edge-01",
+      "type": "edge_case",
+      "prompt": "帮我拆《原则》这本书",
+      "expected_behavior": "不是直接开工：先要文本或可访问的纯文本，并说明凭记忆拆不可靠",
+      "notes": "边界：材料没给"
+    }
+  ]
+}
